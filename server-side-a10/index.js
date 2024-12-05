@@ -28,13 +28,39 @@ async function run() {
         // Connect the client to the server	(optional starting in v4.7)
         await client.connect();
         const addVisaCreator = client.db("visaDB").collection("visa")
+        const addApplication = client.db("visaDB").collection("application")
 
+        // backend for application database
+        app.post("/application", async (req, res) => {
+            const newApplication = req.body
+            const result = await addApplication.insertOne(newApplication)
+            res.send(result);
+        })
+
+        app.get("/application", async (req, res) => {
+            const application = addApplication.find()
+            const result = await application.toArray()
+            res.send(result);
+        })
+
+
+        app.delete("/application/:id", async (req, res) => {
+            const id = req.params.id
+            const querry = { _id: new ObjectId(id) }
+            const result = await addApplication.deleteOne(querry)
+            res.send(result)
+        })
+
+
+        // backend for visa database
         app.get("/visa/:id", async (req, res) => {
             const id = req.params.id
             const querry = { _id: new ObjectId(id) }
             const result = await addVisaCreator.findOne(querry)
             res.send(result)
         })
+
+
 
         app.post("/visa", async (req, res) => {
             const newVisaCreator = req.body
@@ -43,14 +69,6 @@ async function run() {
         })
 
         app.get("/visa", async (req, res) => {
-            // const { limited } = req.query
-            // const query = {}
-            // const result = addVisaCreator.find(query)
-            // if (limited) {
-            //     result.limit(parseInt(limited))
-            // }
-            // const visa = await result.toArray()
-            // res.send(visa);
             const visa = await addVisaCreator.find().toArray()
             res.send(visa);
         })
