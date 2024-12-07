@@ -77,6 +77,31 @@ async function run() {
             res.send(result)
         })
 
+        app.put("/visa/:id", async (req, res) => {
+            const id = req.params.id
+            const filter = { _id: new ObjectId(id) }
+            const options = { upsert: true };
+            const updateVisa = req.body
+            const newVisas = {
+                $set: {
+                    countryImage: updateVisa.countryImage,
+                    countryName: updateVisa.countryName,
+                    visaType: updateVisa.visaType,
+                    processingTime: updateVisa.processingTime,
+                    documents: updateVisa.documents,
+                    description: updateVisa.description,
+                    ageRestriction: updateVisa.ageRestriction,
+                    fee: updateVisa.fee,
+                    validity: updateVisa.validity,
+                    applicationMethod: updateVisa.applicationMethod,
+
+                },
+            }
+            const result = await addVisaCreator.updateOne(filter, newVisas, options)
+            res.send(result)
+
+        })
+
 
 
         app.post("/visa", async (req, res) => {
@@ -97,6 +122,13 @@ async function run() {
                 const visa = await cursor.limit(limit).toArray()
                 res.send(visa);
             }
+        })
+
+        app.delete("/visa/:id", async (req, res) => {
+            const id = req.params.id
+            const querry = { _id: new ObjectId(id) }
+            const result = await addVisaCreator.deleteOne(querry)
+            res.send(result)
         })
 
 
