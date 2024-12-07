@@ -31,9 +31,6 @@ async function run() {
         const addApplication = client.db("visaDB").collection("application")
         const addUsers = client.db("visaDB").collection("users")
 
-        // chatgpt start
-
-        // chatgpt end
 
         // backend for users database
         app.post("/users", async (req, res) => {
@@ -88,16 +85,30 @@ async function run() {
             res.send(result);
         })
 
-        app.get("/visa", async (req, res) => {
-            const visa = await addVisaCreator.find().toArray()
-            res.send(visa);
-        })
+        // app.get("/visa", async (req, res) => {
+        //     const limit = parseInt(req.query.limit) || 0
+        //     const cursor = addVisaCreator.find({});
+        //     const visa = await cursor.limit(limit).toArray()
+        //     res.send(visa);
+        // })
 
         // app.get("/visa", async (req, res) => {
         //     const email = req.query.email; // Get the email of the logged-in user
         //     const visas = await addVisaCreator.find({ addedBy: email }).toArray();
         //     res.send(visas);
         // });
+
+        app.get("/visa", async (req, res) => {
+            const email = req.query.email;
+            if (email) {
+                const visas = await addVisaCreator.find({ addedBy: email }).toArray();
+                res.send(visas);
+            } else {
+                const limit = parseInt(req.query.limit) || 0;
+                const visas = await addVisaCreator.find({}).limit(limit).toArray();
+                res.send(visas);
+            }
+        });
 
 
 
