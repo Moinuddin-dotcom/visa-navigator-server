@@ -29,6 +29,26 @@ async function run() {
         await client.connect();
         const addVisaCreator = client.db("visaDB").collection("visa")
         const addApplication = client.db("visaDB").collection("application")
+        const addUsers = client.db("visaDB").collection("users")
+
+        // chatgpt start
+
+        // chatgpt end
+
+        // backend for users database
+        app.post("/users", async (req, res) => {
+            const newUsers = req.body
+            const result = await addUsers.insertOne(newUsers)
+            res.send(result);
+        })
+
+        app.get("/users", async (req, res) => {
+            const users = addUsers.find()
+            const result = await users.toArray()
+            res.send(result);
+        })
+
+
 
         // backend for application database
         app.post("/application", async (req, res) => {
@@ -63,7 +83,7 @@ async function run() {
 
 
         app.post("/visa", async (req, res) => {
-            const newVisaCreator = req.body
+            const newVisaCreator = { ...req.body, addedBy: req.body.email }
             const result = await addVisaCreator.insertOne(newVisaCreator)
             res.send(result);
         })
@@ -72,6 +92,15 @@ async function run() {
             const visa = await addVisaCreator.find().toArray()
             res.send(visa);
         })
+
+        // app.get("/visa", async (req, res) => {
+        //     const email = req.query.email; // Get the email of the logged-in user
+        //     const visas = await addVisaCreator.find({ addedBy: email }).toArray();
+        //     res.send(visas);
+        // });
+
+
+
 
 
 
