@@ -3,19 +3,15 @@ const cors = require('cors');
 require('dotenv').config()
 const app = express();
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 8001;
 
 // Middleware
 app.use(express.json())
 app.use(cors())
 
-console.log(process.env.DB_USER)
-console.log(process.env.DB_PASS)
-
 
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.afwrd.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
-console.log(uri)
 
 const client = new MongoClient(uri, {
     serverApi: {
@@ -27,7 +23,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
-        await client.connect();
+        // await client.connect();
         const addVisaCreator = client.db("visaDB").collection("visa")
         const addApplication = client.db("visaDB").collection("application")
         const addUsers = client.db("visaDB").collection("users")
@@ -138,7 +134,7 @@ async function run() {
 
 
 
-        await client.db("admin").command({ ping: 1 });
+        // await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
     } finally {
         // await client.close();
